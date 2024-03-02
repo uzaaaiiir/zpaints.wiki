@@ -61,6 +61,88 @@ pool.query('SELECT NOW()', (err, res) => {
 
 ```
 
-# Database Design
+## Authentication 
+- We will utilize a third-party authentication service to simplify the process of handling user authentication. Options:
+  - **Auth0**
+    - <u>Features</u>: Auth0 provides a universal authentication and authorization platform for web, mobile, and legacy applications. It supports a wide range of identity providers, including social logins (Google, Facebook, etc.), enterprise identities (LDAP, AD), and username/password. Also offers features like MFA and user management.
+    - <u>Integration</u>: Auth0 offers SDKs and APIs that make it straightforward to integrate with Node.js applications. 
+  - **Okta**
+    - <u>Features</u>: Okta is an identity management service that provides cloud software for enterprises to handle user authentication and authorization with support for social login, multifactor authentication, and enterprise federation. It's designed for scalability and ease of use, offering comprehensive APIs and client SDKs. 
+    - <u>Integration</u>: Okta's Node.js SDK and API
+  - **Firebase Authentication**
+    - <u>Features</u>: Part of Google's Firebase platform, Firebase Authentication provides backend servics, SDKs, and UI libraries to authenticate users to your app. It supports authentication using passwords, phone numbers, popular federated identity providers (i.e., Google, Facebook, Twitter, etc.).
+    - <u>Integration</u>: Easy integration into Node.js applications.
+  - **Amazon Cognito**
+    - <u>Features</u>: Amazon Cognito provides authentication, authorization, and user management for your web and mobile apps. Users can sign in directly with a username and password or through third-party identity providers.
+    - <u>Integration</u>: Cognito integrates well with Node.js applications, offering SDKs and APIs for adding user sign-up, sign-in, and access control to your app.
 
+### Authentication Server Decision 
+**Firebase Authentication**
+- Easy of Integration: Firebase Authentication is known for its simplicity and ease of integration, especially with Node.js. The Firebase SDK provides a straightforward setup process, and you can have basic authentication running in a matter of hours.
+- Comprehensive Documentation: Google provides extensive documentation and a wealth of tutorials for Firebase Authentication, which can significantly speed up the development process. The documentation covers a variety of use cases and includes code samples that can be directly implemented or easily adapted to your needs.
+- Built-in UI Components: Firebase Authentication offers pre-built UI components for both web and mobile applications. These can save a considerable amount of time since you won't need to design and develop authentication screens from scratch.
+- Support for Multiple Authentication Methods: It supports a wide range of authentication methods out of the box, including email and password, phone authentication, and various OAuth providers like Google, Facebook, Twitter, and GitHub. This flexibility allows you to quickly implement multiple authentication methods without additional backend complexity.
+- Free Tier: Firebase offers a generous free tier, which is typically more than enough for development and initial production use. This can be particularly appealing if you're looking to minimize costs in the early stages of your project.
+- Integration with other Firebase Services 
+
+## Payment Processing
+- **Stripe**
+    - Renowned for its extensive API customization, making it a robust choice for developers looking to tailor the payment processing closely to the business needs. It supports a wide range of payment methods, both online and in-person, and offers transparent transaction fees. Additionally, Stripe's integration with accounting software and e-commerce platforms can streamline operations for your ZPaints platform. The service provides 24/7 customer support, which could be invaluable during the tight development window.
+
+- **PayPal**
+    - PayPal is another excellent option, especially for first-time users who prioritize ease of setup and a trusted, well-known platform. It offers a straightforward integration process, potentially reducing development time. PayPal's broad acceptance and familiarity to consumers can enhance the trustworthiness of your checkout experience. Its transaction fees are competitive, although you should be aware of its somewhat complex pricing structure depending on transaction types and currencies
+
+### Choice for Payment Processing
+- **Stripe**
+    - <u>API Customization</u>: Stripe's extensive documentation and customizable API make it an excellent match for developers looking to tailor the payment process to the application's specific requirements. This flexibility is crucial for ZPaints, allowing for a seamless integration that matches the site's aesthetic and functional needs.
+    - <u>Ease of Integration</u>: Stripe offers a developer-friendly setup that can significantly reduce integration time. Its comprehensive API and wide range of client libraries for different programming languages, including Node.js, ensure a smooth integration process.
+    - <u>Support for Online Transactions</u>:  Given that ZPaints is an e-commerce platform, Stripe's robust support for online transactions, including support for over 135 currencies and customizable payment forms, is essential. This global currency support is vital for ZPaints' potential international customer base.
+    - <u>Transparent Pricing</u>: Stripe's clear, flat-rate pricing structure simplifies budget planning for the project. The transparency in transaction fees helps in forecasting operational costs without worrying about hidden charges.
+    - <u>24/7 Support and Integrations</u>: Access to 24/7 support and a wide array of integration options with accounting software and e-commerce platforms can streamline operations and troubleshooting, ensuring ZPaints maintains a focus on growth and user experience.
+
+## Deployment
+- **Heroku**
+    - <u>Features</u>: Heroku is known for its simplicity and ease of use. It offers a fully managed platform that allows developers to focus on their application code rather than server management. Heroku supports automatic deployment from Git repositories, a range of add-ons for databases, email services, and more, and it scales with a simple command or automatically.
+    - <u>Best For</u>: Developers looking for a quick and straightforward deployment process without the need for deep infrastructure management.
+- **AWS Elastic Beanstalk**
+    - <u>Features</u>: AWS Elastic Beanstalk is an orchestration service offered by Amazon Web Services for deploying applications which automates the deployment process (including provisioning, load balancing, auto-scaling) and infrastructure management. It supports several programming languages and frameworks, including Node.js.
+    - <u>Best For</u>: Projects that might benefit from the vast array of AWS services and require scalability and robust infrastructure without the complexity of managing it directly.
+- **DigitalOcean App Platform**
+    - <u>Features</u>: DigitalOcean's App Platform is a Platform as a Service (PaaS) offering that allows you to build, deploy, and scale apps quickly. It supports automatic deployment from GitHub, GitLab, and Bitbucket. The platform automatically manages the infrastructure, including databases, runtime, and scaling.
+    - <u>Best For</u>: Startups and businesses looking for an affordable and scalable solution with minimal operational overhead.
+- **Microsoft Azure App Service**
+    - <u>Features</u>: Azure App Service is a fully managed platform for building, deploying, and scaling web apps. It offers built-in infrastructure maintenance, security patching, and scaling. Azure supports a wide range of programming languages, including Node.js, and integrates well with Microsoft's ecosystem.
+    - <u>Best For</u>: Enterprises and projects that require integration with various Microsoft services or need extensive scaling and management features.
+- **Google Cloud App Engine**
+    - <u>Features</u>: Google Cloud App Engine is a fully managed, serverless platform for developing and hosting web applications at scale. It offers automatic scaling, versioning, and support for multiple environments. App Engine is a good choice for applications that need to leverage other Google Cloud services.
+    - <u>Best For</u>: Applications that need to scale automatically with traffic and require tight integration with Google Cloud's suite of products.
+
+### Deployment Choice
+- **Heroku**
+  - <u>Ease of Use</u>: Heroku is known for it's developer-friendly setup and operation. It allows for quick deployment directly from a Git repository, making it ideal for a project with a tight development timeframe. This reduces the time and effort required for deployment and updates. 
+  - <u>Scalability</u>: Heroku offers scalability features to allow you to easily scale the application's compute resources with simple commands or automatically, based on demand. This is crucial for an e-commerce platform like ZPaints, which may experience variable traffic. 
+  - <u>Managed Services</u>: Heroku provides managed services, including PostgreSQL databases, which aligns with your choice of PostgreSQL for the project. This simplifies management of the database environment. 
+  - <u>Cost-Effectiveness</u>: Heroku offers a range of pricing plans, including a free tier for development and small-scale applications. As ZPaints grows, the pricing plan can be upgraded to a higher tier to accommodate needs.
+  - <u>Add-ons and Integrations</u>: Heroku offers a marketplace of add-ons for various services such as email sending, monitoring, and analytics, which can enhance the functionality of your application without the need for additional infrastructure setup.
+  - <u>Developer Ecosystem</u>: The extensive documentation, active developer community, and wealth of tutorials and resources make it easier to find solutions to common problems and best practices for deploying and managing applications on Heroku.
+
+# Database Design
+## Entity-Relationship Diagram
+### Entities
+- User: Places order, writes reviews, and requests custom designs. 
+- Product: Can be purhased and can have a review written about it.
+- Admin: Creates products, and reviews custom design requests.
+- Custom Design Request: Created by user, reviewed by admin. 
+
+### Relationships:
+- Admin creates Product: One-to-many
+- Admin reviews Custom Design Requests: One-to-many
+- User purchases Product: Many-to-many
+- User reviews Product: Many-to-many
+- User requests Custom Design: One-to-many
+
+### ERD
+![image](https://github.com/uzaaaiiir/zpaints/assets/79643566/39541b9d-c0db-4758-b66d-3070eaf210b8)
+
+## 
 # API Development
