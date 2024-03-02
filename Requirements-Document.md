@@ -32,6 +32,8 @@
 7. **Inventory Management**
     * Real-time update of stock levels as orders are placed.
     * Notifications for low stock or out-of-stock items.
+8. **Custom Design**
+    * Submission and management of custom design submissions.
 
 ## Non-Functional Requirements
 1. **Performance**
