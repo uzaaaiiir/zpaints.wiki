@@ -1,9 +1,9 @@
 # System Architecture Design
-## Frontend:
+## Frontend
 - **Technology**: React - Component-based architecture allows for efficient updates and rendering of dynamic data.
 - **Integration**: Frontend will make HTTP requests to the backend for data retrieval and processing. `Fetch` API can be used to handle these requests. 
 
-## Backend:
+## Backend
 - **Framework**: Given we are using a monolithic architecture, _Node.js with Express.js_ will be used. Express.js simplifies the creation of web servers and API endpoints, making it easier to handle requests and responses. 
 - **Functionality**: The backend will handle business logic, authentication (proxied to an authentication server), database operations, and serve API endpoints for the frontend to consume. 
 
@@ -16,7 +16,7 @@
 - Scalability: Although a monolith can be scaled vertically easily, horizontal scaling required more thought. 
 - Technology Stack: Due to tightly coupling the structure of the application, cannot change the technologies integrated into the monolothic application. Would not be able to adopt new technologies or frameworks that have specific functionalities useful to application. 
 
-## Database:
+## Database
 - **System**: PostgreSQL
 - **Description**: PostgreSQL is a powerful, open-source object-relational database system. It will store and manage all application data, including user profiles, product information, orders, and reviews. PostgreSQL's robust feature set, including ACID compliance, support for complex queries, and reliability, makes it an excellent choice for the ZPaints e-commerce platform.
 
