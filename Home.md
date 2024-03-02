@@ -12,3 +12,8 @@ ZPaints is a modern Islamic Art Company, that aims to deliver high-quality art p
   - Corporations who want to add Islamic Art to their interior decorations
   - Students and Artists who would like to gain the fundamentals of modern Islamic Art, as well as improve their pre-existing skills 
   - Anyone with an interest in purchasing Islamic art 
+
+## Important Resources
+- [Mockups](https://github.com/uzaaaiiir/zpaints/wiki/Prototyping)
+- [Project Requirements](https://github.com/uzaaaiiir/zpaints/wiki/Requirements-Document)
+- [Software Design](https://github.com/uzaaaiiir/zpaints/wiki/Design)
