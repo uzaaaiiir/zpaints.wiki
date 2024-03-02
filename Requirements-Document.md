@@ -4,6 +4,7 @@
   - Product listings (with images, descriptions, prices)
   - User accounts (registration, authentication)
   - Shopping cart functionality
+  - Custom design requests
   - Order management (placing orders, tracking orders)
   - Payment processing integration
   - Reviews and ratings for products
