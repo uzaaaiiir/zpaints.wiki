@@ -256,12 +256,24 @@ CREATE TABLE CustomDesignRequest (
 ```
 
 # API Development
-## User Management
-
 ## Product and Category Management
-
-## Order Processing 
-
-## Reviews
-
-## Custom Design Requests
+| Category | ROLE     | API      | DESCRIPTION   |  REQUEST | RESPONSE |
+|----------|----------|----------|---------------|----------|----------|
+| Product | All | `GET /api/category` | Retrieves a list of product categories. | ----- | `[{ "categoryId": "", "name": "" }]` |
+| Product | All | `GET /api/product?category=<categoryId>` | Retrieves a list of products, optionally filtered by category. | ----- | `[{ "productId": "", "name": "", "description": "", "price": "", "stockQuantity": "", "imageUrl": "", "categories": ["", ""] }]` |
+| Product | All | `GET /api/product` | Retrieves all products. | ----- | `{ "productId": "", "name": "", "description": "", "price": "", "stockQuantity": "", "imageUrl": "", "categories": ["", ""] } |
+| Product | All | `GET /api/product/{productId}` | Retrieves details of a specific product. | ----- | `{ "productId": "", "name": "", "description": "", "price": "", "stockQuantity": "", "imageUrl": "", "categories": ["", ""] }` |
+| Product | Admin | `POST /api/admin/product` | Allows an admin to add a new product to the catalog. | `{ "name": "", "description": "", "price": 0, "stockQuantity": 0, "imageURL": "", "categories": ["categoryId1", "categoryId2"] }` | `{ "productId": "", "name": "", "description": "", "price": 0, "stockQuantity": 0, "imageURL": "", "categories": ["categoryId1", "categoryId2"] }` |
+| Product | Admin | `PUT /api/admin/product/{productId}` | Allows an admin to update details of an existing product. | `{ "name": "", "description": "", "price": 0, "stockQuantity": 0, "imageURL": "", "categories": ["categoryId1", "categoryId2"] }` | `{ "productId": "", "name": "", "description": "", "price": 0, "stockQuantity": 0, "imageURL": "", "categories": ["categoryId1", "categoryId2"] }` |
+| Product | Admin | `DELETE /api/admin/product/{productId}` | Allows an admin to remove a product from the catalog. | ----- | `{ "message": "Product successfully deleted" }` |
+| User | Guest | `POST /api/user/register` | Creates a new user account. | `{ "name": "", "email": "", "password": "", "address": "" }` | `{ "userId": "", "name": "", "email": "", "address": "" }` |
+| User | User | `POST /api/user/login` | Authenticates a user and returns a token. | `{ "email": "", "password": "" }` | `{ "token": "" }` |
+| User | User | `GET /api/user/profile` | Retrieves the profile of the currently logged-in user. | ----- | `{ "userId": "", "name": "", "email": "", "address": "" }` |
+| User | Admin, User | `PUT /api/user/profile` | Allows a user to update their profile information. | `{ "name": "New Name", "email": "newemail@example.com", "address": "New Address" }` | `{ "message": "Profile updated successfully", "user": { "userId": "", "name": "", "email": "", "address": "" } }` |
+| User | User | `DELETE /api/user/profile` | Allows a user to delete their account permanently. | ----- | `{ "message": "Account deleted successfully" }` |
+| User | Admin | `GET /api/admin/user` | Allows admin to view all users. | ----- | `[{ "userId": "", "name": "", "email": "", "address": "" }]`  |
+| Order | User, Guest | `POST /api/order` | Creates a new order for the logged-in user or guest user. | `{ "items": [{"productId": "", "quantity": ""}], "address": "" }` | `{ "orderId": "", "totalAmount": "", "status": "Pending", "date": "" }` |
+| Order | Admin, User | `GET /api/user/{userId}/order` | Retrieves a list of orders placed by a specific user. | ----- | `[{ "orderId": "", "totalAmount": "", "status": "", "date": "" }]` |
+| Review | User, Guest | `POST /api/product/{productId}/review` | Allows a user to post a review for a product. | `{ "rating": "", "comment": "" }` | `{ "reviewId": "", "productId": "", "userId": "", "rating": "", "comment": "", "date": "" }` |
+| Custom Design | User, Guest | `POST /api/customDesign` | Allows a user to submit custom design requests. | `{ "specifications": "" }` | `{ "requestId": "", "status": "Pending", "dateSubmitted": "" }` |
+| Custom Design | Admin | `GET /api/admin/customDesign` | Allows an admin to retrieve all the custom design requests. | ----- | `[{ "requestId": "", "status": "Pending", "dateSubmitted": "" }]` |
