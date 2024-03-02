@@ -42,7 +42,24 @@
 **Decision**: ZPaints E-commerce application built upon certain relationships between users, products, reviews, custom designs, and orders. To manage complex queries and ensure the consistency of structured data, an <u>SQL database</u> would be best. Furthermore, there is no anticipation for there to be a large scale change in the schema. 
 
 ### Database Integration:
-- **`pg` Package**: The `pg` package will be used to connect the Node.js application with the PostgreSQL database. It is a collection of Node.js modules for interfacing with your PostgreSQL database. 
+- **`pg` Package**: The `pg` package will be used to connect the Node.js application with the PostgreSQL database. It is a collection of Node.js modules for interfacing with your PostgreSQL database. It supports pooled connections, parameterized queries, transactions, and more, offering both callback-based and promise-based interactions.
+```js
+const { Pool } = require('pg');
+const pool = new Pool({
+  user: 'dbuser',
+  host: 'localhost',
+  database: 'zpaints_db',
+  password: 'dbpassword',
+  port: 5432,
+});
+
+// Query example
+pool.query('SELECT NOW()', (err, res) => {
+  console.log(err, res);
+  pool.end();
+});
+
+```
 
 # Database Design
 
