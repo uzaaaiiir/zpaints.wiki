@@ -256,3 +256,12 @@ CREATE TABLE CustomDesignRequest (
 ```
 
 # API Development
+## User Management
+
+## Product and Category Management
+
+## Order Processing 
+
+## Reviews
+
+## Custom Design Requests
