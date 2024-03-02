@@ -144,5 +144,115 @@ pool.query('SELECT NOW()', (err, res) => {
 ### ERD
 ![image](https://github.com/uzaaaiiir/zpaints/assets/79643566/39541b9d-c0db-4758-b66d-3070eaf210b8)
 
-## 
+## Relational Database Schema
+### User Table
+```sql
+CREATE TABLE User (
+    UserID SERIAL PRIMARY KEY,
+    FirstName VARCHAR(255) NOT NULL,
+    LastName VARCHAR(255),
+    Email VARCHAR(255) UNIQUE NOT NULL,
+    PhoneNumber VARCHAR(20),
+    Password VARCHAR(255),
+    Address TEXT,
+    
+    IsGuest BOOLEAN DEFAULT FALSE
+    Role VARCHAR(50) DEFAULT 'User' -- Roles ('User', 'Admin')
+);
+```
+- Instead of creating a new table for Admin, I chose to implement roles. Simplifies schema and user management.
+- RBAC: 'Admin' role will have access to certain functionalities:
+  - Backend Logic: When developing API endpoints or server-side logic, includes checks to verify a user's role before allowing access to admin-specific operations.
+  - Frontend Restrictions: Frontend will adapt UI based on the user's role, showing or hiding admin-specific sections accordingly. 
+
+### Product Table
+```sql
+CREATE TABLE Product (
+    ProductId SERIAL PRIMARY KEY,
+    Name VARCHAR(255) NOT NULL,
+    Description TEXT,
+    Price DECIMAL(10, 2),
+    StockQuantity INT,
+    ImageURL TEXT,
+    AdminID INT,
+    FOREIGN KEY (AdminID) REFERENCES User(AdminID)
+);
+```
+
+### Category Table
+```sql
+CREATE TABLE CATEGORY (
+    CategoryID SERIAL PRIMARY KEY,
+    Name VARCHAR(255) UNIQUE NOT NULL
+);
+```
+
+### ProductCategory Table
+```sql
+CREATE TABLE ProductCategory (
+    ProductID INT,
+    CategoryID INT,
+    PRIMARY KEY (ProductID, CategoryID),
+    FOREIGN KEY (ProductID) REFERENCES Product(ProductID),
+    FOREIGN KEY (CategoryID) REFERENCES Category(CategoryID)
+);
+```
+- Used to connect products to categories (Many-to-many relation).
+- Each product can have many categories. 
+
+### Order Table
+- Order represents a complete tranaction made by a user. It acts as a high-level overview of a purchase, encapsulating the entirety of a transaction at a single point in time. The Order entity is designed to track the occurrence of a transaction, including who made the purchase, when it was made, and the overall status of the transaction. It does not delve into the specifics of what was purchased.
+```sql
+CREATE TABLE Order (
+    OrderID SERIAL PRIMARY KEY,
+    UserID INT,
+    Date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    TotalAmount DECIMAL(10, 2),
+    Status VARCHAR(50), -- 'Pending', 'Shipped', 'Delivered'
+    FOREIGN KEY (UserID) REFERENCES User(UserID)
+);
+```
+
+### OrderDetail Table
+- OrderDetail breaks down the specifics of an order, detailing each item that was purchased within an order. This is necessary for orders containing multiple products, allowing each product's quantity and price to be recorded individually. 
+```sql
+CREATE TABLE OrderDetail (
+    OrderDetailID SERIAL PRIMARY KEY,
+    OrderID INT NOT NULL,
+    ProductID INT NOT NULL,
+    Quantity INT,
+    Price DECIMAL(10, 2),
+    FOREIGN KEY (OrderID) REFERENCES Order(OrderID),
+    FOREIGN KEY (ProductID) REFERENCES Product(ProductID)
+)
+```
+
+### Review Table
+```sql
+CREATE TABLE REVIEW (
+    ReviewID SERIAL PRIMARY KEY,
+    ProductID INT NOT NULL,
+    UserID INT NOT NULL, 
+    Rating INT CHECK (Rating >= 1 AND RATING <= 5),
+    ReviewTitle VARCHAR(255),
+    Comment TEXT,
+    Date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (ProductID) REFERENCES Product(ProductID),
+    FOREIGN KEY (UserID) REFERENCES User(UserID)
+);
+```
+
+### CustomDesignRequest Table
+```sql
+CREATE TABLE CustomDesignRequest (
+    RequestID SERIAL PRIMARY KEY,
+    UserID INT,
+    Specifications TEXT,
+    PriceRange TEXT,
+    Status VARCHAR(255) DEFAULT 'Pending',
+    DateSubmitted TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (UserID) REFERENCES User(UserID)
+);
+```
+
 # API Development
