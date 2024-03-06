@@ -1,5 +1,5 @@
 # Requirements 
-- **Goal**: ZPaints is a modern Islamic Art Company, that aims to deliver high-quality art pieces to customers in the form of prints, frames, canvasses, and custom designs. The company also offers custom designs catered to the needs of customers.
+- **Goal**: ZPaints is a modern Art Company, that aims to deliver high-quality calligraphy pieces to customers in the form of prints, frames, canvasses, and custom designs. The company also offers custom designs catered to the needs of customers.
 - **High-Level Requirements**: 
   - Product listings (with images, descriptions, prices)
   - User accounts (registration, authentication)
